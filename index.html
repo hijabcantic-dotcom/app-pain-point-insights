@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<title>App Pain Point Insights — Real 1-Star Review Analysis</title>
+<meta name="description" content="What users actually hate about top apps, mined from real 1-star reviews. Data by Review2Idea.">
+<style>body{font-family:system-ui;max-width:800px;margin:40px auto;padding:0 20px;color:#222}.app{border:1px solid #eee;border-radius:8px;padding:16px;margin:12px 0}.pp{background:#fef3c7;padding:8px 12px;border-radius:6px;margin:6px 0}.sev{color:#dc2626;font-weight:bold}q{color:#555;font-style:italic;display:block;margin:4px 0}a{color:#2563eb}h1 a{text-decoration:none}</style>
+</head><body>
+<h1>📱 App Pain Point Insights</h1>
+<p>What users <strong>actually hate</strong> about top apps — mined from real 1-star App Store / Google Play reviews, clustered by AI, scored by severity.</p>
+<p>👉 <strong><a href="https://review2idea.com">Review2Idea — analyze any app free →</a></strong></p>
+<div id="data">Loading…</div>
+<p><a href="https://review2idea.com/en/blog">Full analyses with product opportunities →</a></p>
+<script>
+fetch('data/pain-points.json').then(r=>r.json()).then(d=>{
+  document.getElementById('data').innerHTML=Object.values(d).map(a=>`
+    <div class="app"><h2>${a.app}</h2><small>${a.reviews_analyzed} reviews analyzed</small>
+    ${a.top_pain_points.map(p=>`<div class="pp"><b>${p.pain_point}</b> <span class="sev">(severity ${p.severity}/10)</span>
+    ${p.sample_review?`<q>"${(p.sample_review.body||'').slice(0,140)}" — ${p.sample_review.author}</q>`:''}</div>`).join('')}
+    </div>`).join('');
+});
+</script></body></html>
